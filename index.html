@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Password Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Generate a <br> <span>Random Password</span></h1>
+
+        <div class="display">
+        <input type="text" id="password" placeholder="Password">
+        <img src="copy-icon.png"onclick="copyPassword()">
+        </div>
+        <span id="copy-message">Copied!</span>
+        <button onclick="createPassword()"><img src="download.jpeg">Generate Password</button>
+    </div>
+    <script>
+        const passwordBox=document.querySelector("#password");
+        const length=12;
+        const upperCase="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        const lowerCase="abcdefghijklmnopqrstuvwxyz";
+        const number="0123456789";
+        const symbols="@#$%^&*()_+~|}{[]></-=";
+        const allChar=upperCase+lowerCase+number+symbols;
+        function createPassword(){
+            let password="";
+            password+=upperCase[Math.floor(Math.random()*upperCase.length)];
+            password+=lowerCase[Math.floor(Math.random()*lowerCase.length)];
+            password+=number[Math.floor(Math.random()*number.length)];
+            password+=symbols[Math.floor(Math.random()*symbols.length)];
+        
+        while(length>password.length){
+            password+=allChar[Math.floor(Math.random()*allChar.length)];
+        }
+        let passwordArray=password.split('');
+        for(let i=passwordArray.length-1;i>0;i--){
+            let j=Math.floor(Math.random()*(i+1));
+            [passwordArray[i],passwordArray[j]]=[passwordArray[j],passwordArray[i]];
+        }
+        passwordArray=passwordArray.join('');
+        passwordBox.value=passwordArray;
+    }
+    function copyPassword(){
+        // passwordBox.select();
+        // document.execCommand("copy");
+        // passwordBox.select();
+        navigator.clipboard.writeText(passwordBox.value);
+        const copyMessage=document.querySelector("#copy-message");
+        if(passwordBox.value.length>0){
+        copyMessage.classList.add("show");
+        setTimeout(()=>{
+            copyMessage.classList.remove("show")
+        },1500);
+        }
+    }
+    </script>
+</body>
+</html>
